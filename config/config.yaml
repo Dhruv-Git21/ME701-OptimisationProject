@@ -1,0 +1,64 @@
+# ============================================================
+# Ground-Effect Rear Wing Optimisation — Master Configuration
+# IIT Bombay ME701 | Dhruv Goyal (23B2122) & Dev Suthar (23B2233)
+# ============================================================
+
+design_space:
+  n_control_points: 5          # Bezier control points for camber-line γ(x)
+  n_x_stations: 50             # Discretisation points along chord [0,1]
+  alpha_min: -5.0              # Minimum angle of attack (degrees)
+  alpha_max: 25.0              # Maximum angle of attack (degrees)
+  h_min: 40.0                  # Minimum ride height (mm)
+  h_max: 200.0                 # Maximum ride height (mm)
+  camber_min: -0.05            # Min camber control-point value (fraction of chord)
+  camber_max: 0.15             # Max camber control-point value
+
+aerodynamics:
+  rho: 1.225                   # Air density (kg/m³), ISA sea level
+  s_ref: 0.5                   # Reference planform area (m²)
+  aspect_ratio: 4.0            # Wing aspect ratio
+  cd_parasitic_base: 0.005     # Minimum parasitic drag coefficient
+
+operating_envelope:
+  v_min: 5.0                   # Minimum speed (m/s)
+  v_max: 80.0                  # Maximum speed (m/s)
+  urban_center: 15.0           # Urban regime centre speed
+  highway_center: 32.0         # Highway regime centre speed
+  track_center: 65.0           # Track regime centre speed
+  urban_weight: 0.3
+  highway_weight: 0.4
+  track_weight: 0.3
+  gaussian_width: 50.0         # Width of Gaussian envelope weights
+
+snapshot_generation:
+  n_design_samples: 80         # LHS design samples
+  n_alphas: 10                 # Alpha sweep points
+  n_heights: 6                 # Height sweep points
+  random_seed: 42
+
+pod:
+  n_modes: 10                  # Number of POD modes to retain
+  rbf_kernel: thin_plate_spline
+  rbf_regularization: 1.0e-3
+  rbf_smoothing: 0.1
+  validation_split: 0.2        # Fraction of snapshots held out for ROM validation
+
+nsga2:
+  population_size: 100
+  generations: 200
+  crossover_prob: 0.9
+  crossover_eta: 15
+  mutation_eta: 20
+  seed: 42
+
+epsilon_constraint:
+  n_divisions: 20              # Number of ε levels to sweep
+  n_restarts: 3                # Multi-start restarts per ε level
+  max_iter: 500
+  tolerance: 1.0e-6
+  alpha_nominal: 15.0          # Nominal angle of attack for optimisation
+
+paths:
+  results_data: results/data
+  results_figures: results/figures
+  results_reports: results/reports
